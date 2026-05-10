@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-10T16:30:19.547671Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "opera-property-ops",
+  "display_name": "Opera Property Ops",
+  "cli_name": "opera-property-ops-pp-cli",
+  "owner": "th1",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/Documents/01_Work/TH1/opera-cloud-cli/.openapi3/property/act.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:968d841d689b2f7399bbc1e7068dd6a0612af85264880be9828888a3b21b4246",
+  "mcp_binary": "opera-property-ops-pp-mcp",
+  "mcp_tool_count": 1033,
+  "mcp_ready": "full",
+  "api_version": "25.5.0.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "OPERA_CLOUD_ACTIVITY_TOKEN"
+  ]
+}

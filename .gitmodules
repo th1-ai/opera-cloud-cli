@@ -1,0 +1,3 @@
+[submodule "vendor/hospitality-api-docs"]
+	path = vendor/hospitality-api-docs
+	url = https://github.com/oracle/hospitality-api-docs

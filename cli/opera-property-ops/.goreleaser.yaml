@@ -1,0 +1,51 @@
+version: 2
+project_name: opera-property-ops-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: opera-property-ops-pp-cli
+    main: ./cmd/opera-property-ops-pp-cli
+    binary: opera-property-ops-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X opera-property-ops-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: opera-property-ops-pp-mcp
+    main: ./cmd/opera-property-ops-pp-mcp
+    binary: opera-property-ops-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: opera-property-ops-pp-cli
+    repository:
+      owner: th1
+      name: homebrew-tap
+    homepage: "https://github.com/th1/opera-property-ops-pp-cli"
+    description: "Combined CLI for multiple API services"
+    install: |
+      bin.install "opera-property-ops-pp-cli"
+      bin.install "opera-property-ops-pp-mcp"

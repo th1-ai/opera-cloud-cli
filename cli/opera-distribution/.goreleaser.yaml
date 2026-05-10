@@ -1,0 +1,51 @@
+version: 2
+project_name: opera-distribution-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: opera-distribution-pp-cli
+    main: ./cmd/opera-distribution-pp-cli
+    binary: opera-distribution-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X opera-distribution-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: opera-distribution-pp-mcp
+    main: ./cmd/opera-distribution-pp-mcp
+    binary: opera-distribution-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: opera-distribution-pp-cli
+    repository:
+      owner: th1
+      name: homebrew-tap
+    homepage: "https://github.com/th1/opera-distribution-pp-cli"
+    description: "Combined CLI for multiple API services"
+    install: |
+      bin.install "opera-distribution-pp-cli"
+      bin.install "opera-distribution-pp-mcp"

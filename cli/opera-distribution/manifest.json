@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "opera-distribution-pp-mcp",
+  "display_name": "Opera Distribution",
+  "version": "4.2.2",
+  "description": "Opera Distribution API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/opera-distribution-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/opera-distribution-pp-mcp",
+      "args": [],
+      "env": {
+        "OPERA_CLOUD_DISTRIBUTION_TOKEN": "${user_config.opera_cloud_distribution_token}"
+      }
+    }
+  },
+  "user_config": {
+    "opera_cloud_distribution_token": {
+      "type": "string",
+      "title": "OPERA_CLOUD_DISTRIBUTION_TOKEN",
+      "description": "Sets OPERA_CLOUD_DISTRIBUTION_TOKEN for the Opera Distribution MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

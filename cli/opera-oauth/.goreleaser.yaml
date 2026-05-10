@@ -1,0 +1,51 @@
+version: 2
+project_name: opera-oauth-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: opera-oauth-pp-cli
+    main: ./cmd/opera-oauth-pp-cli
+    binary: opera-oauth-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X opera-oauth-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: opera-oauth-pp-mcp
+    main: ./cmd/opera-oauth-pp-mcp
+    binary: opera-oauth-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: opera-oauth-pp-cli
+    repository:
+      owner: th1
+      name: homebrew-tap
+    homepage: "https://github.com/th1/opera-oauth-pp-cli"
+    description: "Combined CLI for multiple API services"
+    install: |
+      bin.install "opera-oauth-pp-cli"
+      bin.install "opera-oauth-pp-mcp"

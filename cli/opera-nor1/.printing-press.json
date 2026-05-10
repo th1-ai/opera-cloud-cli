@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-10T16:30:22.367649Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "opera-nor1",
+  "display_name": "Nor1 Integrated Upsell",
+  "cli_name": "opera-nor1-pp-cli",
+  "owner": "th1",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/Documents/01_Work/TH1/opera-cloud-cli/.openapi3/nor1/publishedUpsellOffers.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:531d1d6b1516c5d0bafe2955afe4940b4a6862c132a9d038a4ef97ee54d7e0c5",
+  "mcp_binary": "opera-nor1-pp-mcp",
+  "mcp_tool_count": 2,
+  "mcp_public_tool_count": 2,
+  "mcp_ready": "full",
+  "api_version": "1.0.0",
+  "auth_type": "none"
+}

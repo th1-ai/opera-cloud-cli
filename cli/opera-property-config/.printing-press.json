@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-10T16:30:21.882036Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "opera-property-config",
+  "display_name": "Opera Property Config",
+  "cli_name": "opera-property-config-pp-cli",
+  "owner": "th1",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/Documents/01_Work/TH1/opera-cloud-cli/.openapi3/property/actcfg.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:c2edbfbf2865c0ce4fcf16f5441bf2d6712585621900290dbfcfc6dd99dd7079",
+  "mcp_binary": "opera-property-config-pp-mcp",
+  "mcp_tool_count": 1945,
+  "mcp_ready": "full",
+  "api_version": "25.5.0.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "OPERA_CLOUD_ACTIVITY_TOKEN"
+  ]
+}

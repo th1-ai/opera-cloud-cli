@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "opera-oauth-pp-mcp",
+  "display_name": "Opera Oauth",
+  "version": "4.2.2",
+  "description": "Opera Oauth API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/opera-oauth-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/opera-oauth-pp-mcp",
+      "args": [],
+      "env": {
+        "OAUTH_OHIP_PASSWORD": "${user_config.oauth_ohip_password}",
+        "OAUTH_OHIP_USERNAME": "${user_config.oauth_ohip_username}"
+      }
+    }
+  },
+  "user_config": {
+    "oauth_ohip_password": {
+      "type": "string",
+      "title": "OAUTH_OHIP_PASSWORD",
+      "description": "Sets OAUTH_OHIP_PASSWORD for the Opera Oauth MCP server.",
+      "sensitive": true,
+      "required": true
+    },
+    "oauth_ohip_username": {
+      "type": "string",
+      "title": "OAUTH_OHIP_USERNAME",
+      "description": "Sets OAUTH_OHIP_USERNAME for the Opera Oauth MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+.openapi3/
+.tmp/
+cli/*/build/

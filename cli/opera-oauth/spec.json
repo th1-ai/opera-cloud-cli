@@ -1,0 +1,176 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "oAuth API for OHIP",
+        "version": "21.5.0.0",
+        "description": "REST API to obtain an OAuth token from the Oracle Hospitality Integration Platform.  <p>For authenticating to Distribution APIs please use the Early Release OPERA Cloud Distribution Authentication API.</p><br /><br /> Compatible with OPERA Cloud release 21.5.0.0.<br /><br /><p> This document and all content within is available under the Universal Permissive License v 1.0 (https://oss.oracle.com/licenses/upl). Copyright (c) 2020, 2026 Oracle and/or its affiliates.</p>",
+        "x-summary": "The OHIP REST API enables you to develop apps that connect to Oracle Hospitality products through a single endpoint in the Oracle Hospitality cloud.",
+        "termsOfService": "https://www.oracle.com/legal/terms.html",
+        "contact": {
+            "email": "hospitality_apis_ww_grp@oracle.com"
+        },
+        "license": {
+            "name": "UPL",
+            "url": "https://opensource.org/licenses/upl"
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Authentication service"
+        }
+    ],
+    "paths": {
+        "/tokens": {
+            "post": {
+                "description": "<p>This is required to access Oracle Hospitality OPERA Cloud REST APIs.  </p><h3>Obtaining a token</h3><p>To obtain a token include the following headers:</p> <ul><li>A Basic authentication header using the base64 hash of your Client ID and Client Secret in the format <code>ClientID:ClientSecret</code> - base64 encoded to the Basic Access Authorization standard</li> <li>Your application key in the <code>x-app-key</code> header</li></ul> <p>And the following body parameters:</p> <h4>Body parameters for obtaining your initial access token</h4> <ul><li><strong>grant_type</strong>.  Required to be \"password\" or \"client_credentials\"</strong></li><li><strong>username</strong>.  If grant_type is password, set this to your OPERA Cloud integration username.</strong></li><li><strong>password</strong>.  If grant_type is password, set this to your OPERA Cloud integration user's password.</li> <li><strong>scope</strong>. If grant_type is client_credentials, set this to your assigned scope. </li> </strong></li></ul> <h3>JSON Web Token (JWT)</h3><p> An open standard (<a href=\"https://tools.ietf.org/html/rfc7519\" title=\"Definition of RFC7519, the standard for JWT tokens\">RFC 7519</a>) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed.</p><p><strong>OperationId:</strong>getToken</p>",
+                "summary": "Authenticate with the identity server",
+                "operationId": "getToken",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OAuth2TokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request. This error is returned if the authentication information provided is not valid."
+                    },
+                    "401": {
+                        "description": "Unauthorized. Invalid client ID, client secret, username, and/or password, and/or scope."
+                    },
+                    "403": {
+                        "description": "Forbidden. This error is returned if the operation is not allowed for the request."
+                    }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/x-app-key"
+                    },
+                    {
+                        "$ref": "#/components/parameters/enterpriseId"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "grant_type": {
+                                        "description": "The grant type.  This value will depend on the API you are passing the OAuth token to.",
+                                        "type": "string",
+                                        "enum": [
+                                            "password",
+                                            "client_credentials"
+                                        ]
+                                    },
+                                    "username": {
+                                        "description": "Your OPERA Cloud integration user name. Required value when requesting a token using the password grant.",
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "description": "Your OPERA Cloud integration user password. Required value when requesting a token using the password grant.",
+                                        "type": "string"
+                                    },
+                                    "scope": {
+                                        "description": "Your assigned scope. Required value when requesting a token using the client_credentials grant.",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "grant_type"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "tags": [
+                    "Authentication"
+                ],
+                "x-internal-id": "v1-oauth2Token-post"
+            }
+        }
+    },
+    "security": [
+        {
+            "basicAuth": []
+        }
+    ],
+    "externalDocs": {
+        "description": "Find out more about Oracle Hospitality",
+        "url": "https://docs.oracle.com/en/industries/hospitality/integration_platforms.html"
+    },
+    "servers": [
+        {
+            "url": "/oauth/v1"
+        }
+    ],
+    "components": {
+        "parameters": {
+            "x-app-key": {
+                "name": "x-app-key",
+                "description": "Client or Partner's Application Key",
+                "in": "header",
+                "required": true,
+                "example": "41ecd082-8997-4c69-af34-2f72b83645ff",
+                "schema": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89aAbB][a-f0-9]{3}-[a-f0-9]{12}$"
+                }
+            },
+            "enterpriseId": {
+                "name": "enterpriseId",
+                "description": "Global unique ID of the Enterprise. Only while using Client Credentials workflow with OCIM environments, users should pass this header.",
+                "in": "header",
+                "required": false,
+                "example": "ENT123",
+                "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8,
+                    "pattern": "^[A-Z0-9]{1,8}$"
+                }
+            }
+        },
+        "securitySchemes": {
+            "basicAuth": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        },
+        "schemas": {
+            "OAuth2TokenResponse": {
+                "type": "object",
+                "description": "OAuth2 token object sent as a response to the token request",
+                "required": [
+                    "access_token"
+                ],
+                "properties": {
+                    "access_token": {
+                        "type": "string",
+                        "description": "The access token.  Include this in the header for every subsequent request."
+                    },
+                    "expires_in": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Time in seconds for the access token to expire (typically, 3600 i.e. 60 minutes)"
+                    },
+                    "token_type": {
+                        "type": "string",
+                        "description": "The type of access token issued (Bearer)."
+                    },
+                    "oracle_tk_context": {
+                        "type": "string",
+                        "description": "Always user_assertion."
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "opera-property-config-pp-mcp",
+  "display_name": "Opera Property Config",
+  "version": "4.2.2",
+  "description": "Opera Property Config API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/opera-property-config-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/opera-property-config-pp-mcp",
+      "args": [],
+      "env": {
+        "OPERA_CLOUD_ACTIVITY_TOKEN": "${user_config.opera_cloud_activity_token}"
+      }
+    }
+  },
+  "user_config": {
+    "opera_cloud_activity_token": {
+      "type": "string",
+      "title": "OPERA_CLOUD_ACTIVITY_TOKEN",
+      "description": "Sets OPERA_CLOUD_ACTIVITY_TOKEN for the Opera Property Config MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}
